@@ -51,6 +51,15 @@
     });
   });
 
+  // They act as buttons, so the space bar must work as well as Enter.
+  document.querySelectorAll('a[role="button"]').forEach(link => {
+    link.addEventListener('keydown', function (event) {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      link.click();
+    });
+  });
+
   /* ---------- Copy BibTeX ---------- */
   document.querySelectorAll('.copy-bib').forEach(button => {
     button.addEventListener('click', async function () {
