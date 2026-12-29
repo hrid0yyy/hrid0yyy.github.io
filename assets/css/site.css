@@ -1,0 +1,65 @@
+/* Additions on top of the al-folio theme. */
+body { padding-top: 0 !important; }
+.site-header { position: sticky; top: 0; z-index: 1030; }
+#navbar .container { flex-wrap: wrap; }
+#navbar .navbar-collapse { flex-basis: 100% !important; }
+#navbar .navbar-nav { flex-wrap: wrap !important; margin-left: 0 !important; }
+#navbar .nav-link { padding: .35rem .65rem; }
+#navbar .social-small { font-size: 1rem; margin-right: .5rem; }
+[id] { scroll-margin-top: 6rem; }
+[hidden] { display: none !important; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--global-theme-color); outline-offset: 3px;
+}
+article h2 { margin-top: 1.5rem; }
+.table th, .table td { color: var(--global-text-color); }
+.when { width: 20%; }
+
+/* Publications */
+.publications ol.bibliography li .hidden:not(.open) { visibility: hidden; }
+.publications .bibtex { position: relative; }
+.publications .bibtex pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; color: var(--global-text-color); background: var(--global-code-bg-color); }
+.copy-bib { position: absolute; top: 16px; right: 8px; font-size: .75rem; padding: .15rem .6rem; border: 1px solid var(--global-divider-color); border-radius: 3px; background: var(--global-bg-color); color: var(--global-text-color); }
+.publication-year-filter { margin: .75rem 0 1.5rem; }
+.publication-year-filter select { max-width: 14rem; }
+#bibsearch { max-width: 100%; }
+@media (min-width: 576px) {
+  .publication-gallery .abbr { flex: 0 0 28%; max-width: 28%; }
+  .publication-gallery .pub-text { flex: 0 0 72%; max-width: 72%; }
+}
+
+/* Repository cards */
+.project-repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.project-repo-card { border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 1.25rem; }
+.project-repo-card h2 { font-size: 1.2rem; margin: .5rem 0 .75rem; }
+.project-repo-card p { margin-bottom: .75rem; }
+.project-repo-card .project-area { font-size: .85rem; color: var(--global-text-color-light); }
+
+/* Announcements and journey */
+.entry-year { font-size: 1.15rem; font-weight: 600; color: var(--global-theme-color); margin: 2rem 0 .25rem; }
+.entry-list { list-style: none; padding: 0; margin: 0; }
+.entry { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--global-divider-color); }
+.entry.has-image { grid-template-columns: 8rem minmax(0, 1fr) 9rem; }
+.entry-date { font-size: .85rem; color: var(--global-text-color-light); padding-top: .2rem; }
+.entry h3 { font-size: 1.2rem; line-height: 1.45; margin: 0 0 .4rem; }
+.entry p { margin: 0 0 .5rem; }
+.entry ul { margin: 0; padding-left: 1.2rem; }
+.entry img { width: 100%; height: 7rem; object-fit: contain; background: #fff; border: 1px solid var(--global-divider-color); border-radius: 6px; padding: .3rem; }
+.entry-links a { display: inline-block; font-size: .8rem; padding: .25rem .65rem; margin: .3rem .4rem 0 0; border: 1px solid var(--global-divider-color); border-radius: 5px; }
+
+/* Contact form */
+.contact-form { max-width: 36rem; }
+.contact-form label { margin: .75rem 0 .25rem; }
+.contact-form .form-control { background: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--global-text-color-light); }
+.contact-form button { margin: 1rem 0 0; padding: .4rem 1.2rem; border: 1px solid var(--global-text-color); border-radius: 3px; background: transparent; color: var(--global-text-color); }
+.contact-form button:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+.form-status { min-height: 1.5rem; margin: .5rem 0 0; }
+
+@media (max-width: 600px) {
+  .entry, .entry.has-image { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .entry img { width: 10rem; }
+  .when { width: 30%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.entry ul { list-style: disc; }
+#bibsearch, .publication-year-filter select { background-color: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--global-text-color-light); }
