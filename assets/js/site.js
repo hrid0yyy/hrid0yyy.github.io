@@ -1,110 +1,50 @@
-// Site behaviour. Everything here is an enhancement: the pages read fine without it.
+// This site's own additions to al-folio: keyboard access to the Abs and Bib
+// buttons, the year filter on the publications page, and the contact form.
 (function () {
   'use strict';
-  const root = document.documentElement;
 
-  /* ---------- Theme: system, light, dark ---------- */
-  const dark = window.matchMedia('(prefers-color-scheme: dark)');
-  let setting = root.getAttribute('data-theme-setting') || 'system';
-
-  function applyTheme() {
-    const theme = setting === 'system' ? (dark.matches ? 'dark' : 'light') : setting;
-    root.setAttribute('data-theme-setting', setting);
-    root.setAttribute('data-theme', theme);
-    document.querySelectorAll('table').forEach(t => t.classList.toggle('table-dark', theme === 'dark'));
-    const button = document.getElementById('light-toggle');
-    if (button) button.setAttribute('aria-label', 'Change theme, now ' + setting);
-    if (zoom) zoom.update({ background: getComputedStyle(root).getPropertyValue('--global-bg-color') });
-  }
-
-  const zoom = typeof mediumZoom === 'function' ? mediumZoom('[data-zoomable]') : null;
-  applyTheme();
-  dark.addEventListener('change', applyTheme);
-
-  document.getElementById('light-toggle').addEventListener('click', function () {
-    setting = { system: 'light', light: 'dark', dark: 'system' }[setting];
-    try { localStorage.setItem('theme', setting); } catch (e) { /* storage blocked */ }
-    applyTheme();
-  });
-
-  /* ---------- Reading progress ---------- */
-  const progress = document.getElementById('progress');
-  function updateProgress() {
-    progress.max = Math.max(1, root.scrollHeight - window.innerHeight);
-    progress.value = window.scrollY;
-  }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress);
-  updateProgress();
-
-  /* ---------- Abs and Bib panels ---------- */
-  document.querySelectorAll('[data-panel]').forEach(button => {
-    button.addEventListener('click', function (event) {
-      event.preventDefault();
-      const entry = button.closest('li');
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      entry.querySelectorAll('[data-panel]').forEach(b => {
-        const on = open && b === button;
-        b.setAttribute('aria-expanded', on);
-        document.getElementById(b.dataset.panel).classList.toggle('open', on);
-      });
-    });
-  });
-
-  // They act as buttons, so the space bar must work as well as Enter.
-  document.querySelectorAll('a[role="button"]').forEach(link => {
+  /* ---------- Abs and Bib act as buttons, so the keyboard must reach them ---------- */
+  document.querySelectorAll('.links a.abstract, .links a.bibtex').forEach(link => {
+    link.tabIndex = 0;
     link.addEventListener('keydown', function (event) {
-      if (event.key !== ' ') return;
+      if (event.key !== ' ' && event.key !== 'Enter') return;
       event.preventDefault();
       link.click();
     });
   });
 
-  /* ---------- Copy BibTeX ---------- */
-  document.querySelectorAll('.copy-bib').forEach(button => {
-    button.addEventListener('click', async function () {
-      const pre = button.parentElement.querySelector('pre');
-      try {
-        await navigator.clipboard.writeText(pre.textContent);
-        button.textContent = 'Copied';
-      } catch (e) {
-        getSelection().selectAllChildren(pre);
-        button.textContent = 'Press Ctrl+C';
-      }
-      setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-    });
-  });
-
-  /* ---------- Publication filter ---------- */
+  /* ---------- Publication year filter, next to al-folio's own text filter ---------- */
   const search = document.getElementById('bibsearch');
-  if (search) {
-    const year = document.getElementById('publication-year');
+  const year = document.getElementById('publication-year');
+  if (search && year) {
     const status = document.getElementById('publication-filter-status');
-    const groups = Array.from(document.querySelectorAll('.pub-year'));
-    groups.forEach(g => year.add(new Option(g.dataset.year, g.dataset.year)));
+    const headings = Array.from(document.querySelectorAll('.publications h2.bibliography'));
+    headings.forEach(h => year.add(new Option(h.textContent.trim(), h.textContent.trim())));
+    search.setAttribute('aria-label', 'Filter publications');
+    year.parentElement.hidden = false;
 
-    const filter = function () {
-      const term = search.value.trim().toLowerCase();
+    const update = function () {
       let shown = 0, total = 0;
-      groups.forEach(group => {
-        let inGroup = 0;
-        group.querySelectorAll('ol.bibliography > li').forEach(item => {
-          const match = (!year.value || year.value === group.dataset.year) &&
-            item.textContent.toLowerCase().includes(term);
-          item.hidden = !match;
-          total++;
-          if (match) inGroup++;
-        });
-        group.hidden = !inGroup;
-        shown += inGroup;
+      headings.forEach(heading => {
+        const list = heading.nextElementSibling;
+        const hide = year.value !== '' && year.value !== heading.textContent.trim();
+        heading.hidden = hide;
+        list.hidden = hide;
+        const items = Array.from(list.children);
+        total += items.length;
+        if (!hide) shown += items.filter(li => !li.classList.contains('unloaded')).length;
       });
       status.textContent = shown
         ? 'Showing ' + shown + ' of ' + total + ' publications.'
         : 'No publications match these filters.';
     };
-    search.addEventListener('input', filter);
-    year.addEventListener('change', filter);
-    filter();
+    // Wait a tick, so al-folio's filter has marked the entries first.
+    const later = () => setTimeout(update, 0);
+    search.addEventListener('input', later);
+    year.addEventListener('change', update);
+    window.addEventListener('hashchange', later);
+    window.addEventListener('load', later);
+    update();
   }
 
   /* ---------- Contact form ---------- */
@@ -143,7 +83,7 @@
         status.textContent = 'Sent. I will reply to the address you gave.';
       } catch (error) {
         console.error(error);
-        status.textContent = 'That did not send. Email sm.mahbub068@gmail.com instead.';
+        status.textContent = 'That did not send. Email ' + form.dataset.email + ' instead.';
       } finally {
         submit.disabled = false;
       }

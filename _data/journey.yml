@@ -1,0 +1,47 @@
+# The Journey page. Entries with `front_page: true` are also listed on the front page.
+- section: Work
+  entries:
+    - date: Mar 2026 – now
+      role: Software Engineer Intern
+      place: Samsung R&D Institute Bangladesh
+      front_page: true
+      summary: |
+        Connectivity Part, MDE Group, IST. The team behind Windows Quick Share, Multi Control Framework, Storage Share, Camera Share and Nearby Device.
+
+        - Internal agentic tools and coding agents used across the engineering group.
+        - Windows applications built in the .NET Framework.
+        - A test suite that runs across an entire device network, driving wireless and USB-connected devices.
+    - date: Jan 2025 – now
+      role: Senior Backend Engineer
+      place: Fazesoft
+      front_page: true
+      summary: Remote. Backend engineering on production systems, including HomeNet, where I am system architect and lead backend engineer, BaazarLTD, Passtid and other client platforms.
+      links:
+        - { name: HomeNet, url: "https://www.homenetbd.com/" }
+- section: Teaching
+  entries:
+    - date: Sep 2024 – Jan 2026
+      role: Undergraduate Teaching Assistant
+      place: United International University
+      front_page: true
+      summary: Lab sessions, assignment support and one-to-one mentoring for core computer science and data science courses.
+- section: Education
+  entries:
+    - date: Jan 2022 – Feb 2026
+      role: BSc in Computer Science and Engineering
+      place: United International University
+      front_page: true
+      summary: GPA 3.92 out of 4.00.
+- section: Awards and practice
+  entries:
+    - date: "2026"
+      role: Best Code Quality Award
+      place: UIU HackDay 2026
+      summary: The first intra-university hackathon at United International University.
+    - date: Ongoing
+      role: Competitive programming
+      summary: Algorithm and data structure problems on LeetCode, and Codeforces rounds.
+      links:
+        - { name: LeetCode, url: "https://leetcode.com/u/hrid0yy/" }
+        - { name: Codeforces, url: "https://codeforces.com/profile/hrid00y" }
+        - { name: HackerRank, url: "https://www.hackerrank.com/profile/hridoyahmed4141" }

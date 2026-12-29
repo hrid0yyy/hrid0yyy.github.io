@@ -1,0 +1,59 @@
+---
+---
+
+% One entry per paper. selected={true} also puts it on the front page.
+
+@misc{ahmed2026clause,
+  title         = {Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions},
+  author        = {Ahmed, S. M. Mahbub Uddin and Musaddiq, Abdullah Al},
+  year          = {2026},
+  eprint        = {2611.03179},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.03179},
+  arxiv           = {2611.03179},
+  pdf             = {https://arxiv.org/pdf/2611.03179},
+  month           = {nov},
+  additional_info = {*arXiv preprint arXiv:2611.03179*},
+  preview         = {dmreranker.png},
+  preview_alt     = {Architecture of DMReranker: the query is parsed into clauses, a judge model answers one question per clause, and the answers are multiplied into a score},
+  bibtex_show     = {true},
+  selected        = {true},
+  abstract        = {Search queries often carry instructions, such as pages written for beginners or official sources only, and most rerankers treat them as a few extra words. DMReranker splits an instructed query into a topic and a short list of typed clauses; a small judge model answers one narrow question per clause, and the answer probabilities are multiplied into one score. Nothing is trained. It reaches 50.9 macro WISE on InfoSearch, against 33.5 for GPT-4o as a list-wise reranker, with nDCG@10 kept at 82.9. On the stricter raw-score SICR it trails GPT-4o, 19.2 against 32.1; computed from ranks, SICR is 67.0.}
+}
+
+@misc{ahmed2026clef,
+  title         = {Is a 9B Decision Foundation Model Needed for Symptom-to-Disease Classification? Fine-Tuning Clef-Flash Against TF-IDF Baselines},
+  author        = {Ahmed, S. M. Mahbub Uddin},
+  year          = {2026},
+  eprint        = {2610.15029},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2610.15029},
+  arxiv           = {2610.15029},
+  pdf             = {https://arxiv.org/pdf/2610.15029},
+  code            = {https://github.com/hrid0yyy/clef-clinical-triage},
+  month           = {oct},
+  additional_info = {*arXiv preprint arXiv:2610.15029*},
+  preview         = {clef-flash.png},
+  preview_alt     = {Overview of the Clef-Flash pipeline, from a symptom narrative to a predicted disease and the clause that carried the prediction},
+  bibtex_show     = {true},
+  selected        = {true},
+  abstract        = {Clef-Flash is a 9B decision foundation model. I fine-tune it with 4-bit QLoRA on the 24-class Symptom2Disease set, taking it from 65.0\% to 95.4\% accuracy, then train TF-IDF linear baselines on exactly the same split. A linear SVM reaches 98.8\% at 0.7 ms per record on a laptop CPU, so on short, keyword-rich narratives the 9B model offers no accuracy advantage. A leave-one-symptom-out ablation on four narratives shows which clause carried each prediction.}
+}
+
+@misc{ahmed2026banknotes,
+  title     = {BD-BANKNOTES: A Multi-Series Annotated Dataset of Bangladeshi Banknotes for Object Detection},
+  author    = {Ahmed, S. M. Mahbub Uddin and Chowdhury, Mehrin Ahmed and Riyan, Tazul Islam},
+  year      = {2026},
+  publisher = {Mendeley Data},
+  version   = {1},
+  doi       = {10.17632/33vjwcrpjj.1},
+  data            = {https://data.mendeley.com/datasets/33vjwcrpjj/1},
+  month           = {sep},
+  additional_info = {*Mendeley Data, dataset, version 1*},
+  preview         = {bd-banknotes.svg},
+  preview_alt     = {The nine denominations in BD-BANKNOTES, from 2 to 1,000 Taka},
+  bibtex_show     = {true},
+  selected        = {true},
+  abstract        = {3,466 field photographs of Bangladeshi paper currency, annotated for detection in YOLO format with bounding boxes and nine denomination classes. It covers both the older circulating series and the 2025-26 architecture series, with fixed 80:10:10 splits. Released under CC BY 4.0 with versioned split manifests, so benchmarks on it can be reproduced.}
+}
+
