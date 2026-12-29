@@ -1,0 +1,121 @@
+% CV of S. M. Mahbub Uddin Ahmed
+% Build:  xelatex S-M-Mahbub-Uddin-Ahmed-CV.tex   (or choose XeLaTeX in Overleaf)
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{lmroman9-regular.otf}[
+  BoldFont       = lmroman9-bold.otf,
+  ItalicFont     = lmroman9-italic.otf,
+  BoldItalicFont = lmroman10-bolditalic.otf]
+\newfontfamily\namefont{lmroman12-bold.otf}
+\newfontfamily\sectionfont{lmromancaps10-regular.otf}
+\newfontfamily\orgfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf]
+
+% ---- Page and spacing: change these if the CV grows ----
+\usepackage[letterpaper,left=0.5in,right=0.5in,top=0.38in,bottom=0.38in]{geometry}
+\newcommand{\bodysize}{\fontsize{9}{10.45}\selectfont}
+\newlength{\sectiongap} \setlength{\sectiongap}{6pt}  % above each section
+\newlength{\itemgap}    \setlength{\itemgap}{2.5pt}       % between entries
+
+\usepackage{titlesec,enumitem,xcolor}
+\usepackage[hidelinks,
+  pdftitle={S. M. Mahbub Uddin Ahmed - CV},
+  pdfauthor={S. M. Mahbub Uddin Ahmed}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+\titleformat{\section}{\sectionfont\fontsize{12}{13}\selectfont}{}{0pt}{}[{\vspace{-9pt}\rule{\linewidth}{0.4pt}}]
+\titlespacing*{\section}{0pt}{\sectiongap}{0pt}
+\setlist[itemize]{leftmargin=16pt,labelsep=5pt,topsep=1pt,itemsep=1pt,parsep=0pt,partopsep=0pt,
+  label={\raisebox{0.15ex}{\tiny$\bullet$}}}
+
+% ---- Entry commands ----
+% \job{organisation}{place}{role}{dates}
+\newcommand{\job}[4]{{\orgfont\fontsize{10}{12}\selectfont\textbf{#1}\hfill #2}\par\textit{#3}\hfill\textit{#4}\par}
+% \paper{title}{venue}{year}{description}
+\newcommand{\paper}[4]{\textbf{#1}\par\textit{#2}\hfill #3\par #4\par}
+% \project{name}{url}{link text}
+\newcommand{\project}[3]{\textbf{#1} | \href{#2}{\textit{#3}}\par}
+\newcommand{\gap}{\vspace{\itemgap}}
+
+\begin{document}
+\bodysize
+
+\begin{center}
+  {\namefont\fontsize{24.8}{26}\selectfont S. M. Mahbub Uddin Ahmed}\par\vspace{3pt}
+  \href{tel:+8801552354505}{+880 1552 354505} |
+  \href{mailto:sm.mahbub068@gmail.com}{sm.mahbub068@gmail.com} | Dhaka, Bangladesh\par
+  \href{https://www.linkedin.com/in/smmua/}{LinkedIn} |
+  \href{https://github.com/hrid0yyy}{GitHub} |
+  \href{https://scholar.google.com/citations?user=9v4JzRoAAAAJ&hl=en}{Google Scholar} |
+  \href{https://orcid.org/0009-0000-5961-745X}{ORCID} |
+  \href{https://hrid0yyy.github.io}{hrid0yyy.github.io}
+\end{center}
+\vspace{-8pt}
+
+\section{Summary}
+Backend and cloud engineer with research work in applied machine learning. Currently a software engineering intern at Samsung R\&D Institute Bangladesh.
+
+\section{Experience}
+\job{Samsung R\&D Institute Bangladesh}{Dhaka, Bangladesh}{Software Engineer Intern, Connectivity Part, MDE Group, IST}{Mar 2026 – Present}
+\begin{itemize}
+  \item Member of the Connectivity Part, the team behind the Windows version of Quick Share, the Multi Control Framework (MCF), Storage Share, Camera Share and Nearby Device.
+  \item Built internal agentic tools and coding agents used across the engineering group, and developed Windows applications in the \textbf{.NET Framework}.
+  \item Automated a test suite that runs across an entire device network, driving both wireless and USB-connected devices.
+\end{itemize}
+\gap
+\job{United International University}{Dhaka, Bangladesh}{Undergraduate Teaching Assistant}{Sep 2024 – Jan 2026, Part-Time}
+\begin{itemize}
+  \item Supported faculty in core computer science and data science courses, ran lab sessions, and mentored students one-to-one.
+\end{itemize}
+
+\section{Research \& Publications}
+\paper{Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions}
+  {\href{https://arxiv.org/abs/2611.03179}{arXiv:2611.03179}, with A. A. Musaddiq}{2026}
+  {DMReranker splits an instructed query into a topic and typed clauses; a small judge model answers one narrow question per clause and the probabilities are multiplied into one score, with no training. Reaches 50.9 macro WISE on InfoSearch against 33.5 for GPT-4o as a list-wise reranker, while keeping 82.9 nDCG@10 on topical relevance.}
+\gap
+\paper{Is a 9B Decision Foundation Model Needed for Symptom-to-Disease Classification? Fine-Tuning Clef-Flash Against TF-IDF Baselines}
+  {\href{https://arxiv.org/abs/2610.15029}{arXiv:2610.15029}}{2026}
+  {Fine-tuned a 9B decision foundation model with 4-bit QLoRA (65.0\% to 95.4\%), then showed that TF-IDF linear baselines on the same split reach 98.8\% at 0.7 ms per record on a laptop CPU. Includes a leave-one-symptom-out clause ablation.}
+\gap
+\paper{BD-BANKNOTES: A Multi-Series Annotated Dataset of Bangladeshi Banknotes for Object Detection}
+  {Mendeley Data, DOI \href{https://doi.org/10.17632/33vjwcrpjj.1}{10.17632/33vjwcrpjj.1}}{2026}
+  {3,466 annotated field photographs across nine denominations and two banknote series, in YOLO format with fixed 80:10:10 splits. Released under CC BY 4.0.}
+
+\section{Education}
+\job{United International University}{Dhaka, Bangladesh}{B.Sc. in Computer Science and Engineering; \textbf{GPA: 3.92/4.00}}{Jan 2022 – Feb 2026}
+
+\section{Projects}
+\project{HomeNet}{https://www.homenetbd.com/}{homenetbd.com}
+\begin{itemize}
+  \item Property marketplace for Bangladesh with map search, verified listings and an AI listing assistant. System architect and lead backend engineer.
+\end{itemize}
+\gap
+\project{LiteAgent}{https://github.com/hrid0yyy/liteagent}{GitHub}
+\begin{itemize}
+  \item A lightweight coding agent for small local LLMs: a deliberately minimal system prompt and tool set, because the large prompts and sprawling tool collections of current agentic systems overwhelm small models and make them hallucinate. Runs on the user’s own machine, cutting reliance on paid cloud subscriptions.
+\end{itemize}
+\gap
+\project{CodeShare}{https://github.com/hrid0yyy/CodeShare}{GitHub}
+\begin{itemize}
+  \item A \textbf{.NET/C\#} peer-to-peer file sharing service built for agents to drive over \textbf{MCP}: the agent discovers users on the local network by itself and sends files straight from a user prompt, with a \textbf{WPF} app for manual use.
+\end{itemize}
+\gap
+\project{RAGQNA}{https://github.com/hrid0yyy/RAGQNA}{GitHub}
+\begin{itemize}
+  \item \textbf{RAG} question answering over private documents with local LLMs, keeping sensitive data on-device: vector search, retrieval and structured LLM reasoning.
+\end{itemize}
+
+\section{Skills}
+\textbf{Programming Languages:} C, C++, C\#, Java, Python, TypeScript, JavaScript, SQL.\par\vspace{1.5pt}
+\textbf{Backend \& Data:} ASP.NET Core, Entity Framework Core, Node.js, FastAPI, RabbitMQ; PostgreSQL, MySQL, MongoDB, Redis, vector databases.\par\vspace{1.5pt}
+\textbf{Cloud \& DevOps:} AWS, Docker, Kubernetes, Git, GitHub Actions.\par\vspace{1.5pt}
+\textbf{AI \& Research:} PyTorch, TensorFlow, pandas, NLP, computer vision, metric learning, RAG, agentic systems.
+
+\section{Awards \& Achievements}
+\textbf{Best Code Quality Award} – First Intra-University Hackathon (UIU HackDay 2026).\hfill 2026\par\vspace{1.5pt}
+\textbf{Competitive Programming:} solved almost 300 algorithm and data structure problems on \href{https://leetcode.com/u/hrid0yy/}{LeetCode}.
+
+\end{document}

@@ -20,5 +20,6 @@ vendor
 __pycache__/
 *.pyc
 
-# LaTeX sources for the CV live outside the site build
-cv/
+# LaTeX build files for the CV (the .tex source is kept)
+cv/*
+!cv/*.tex
