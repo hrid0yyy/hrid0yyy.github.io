@@ -1,0 +1,15 @@
+{% for section in site.data.journey %}
+  <h2 class="entry-year">{{ section.section }}</h2>
+  <ul class="entry-list">
+    {% for entry in section.entries %}
+      <li class="entry">
+        <div class="entry-date">{{ entry.date }}</div>
+        <div>
+          <h3>{{ entry.role | escape }}{% if entry.place %}, {{ entry.place | escape }}{% endif %}</h3>
+          {{ entry.summary | markdownify }}
+          {% include entry_links.liquid links=entry.links %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

@@ -1,0 +1,11 @@
+# Social links, in the order they appear at the top and bottom of the site.
+# Built-in names: https://github.com/george-gca/jekyll-socials
+email: sm.mahbub068@gmail.com
+orcid_id: 0009-0000-5961-745X
+scholar_userid: 9v4JzRoAAAAJ
+openreview: # not built in, and no icon font has it: "or-icon" is drawn in _sass/_site.scss
+  logo: or-icon
+  title: OpenReview
+  url: https://openreview.net/profile?id=%7ES._M._Mahbub_Uddin_Ahmed1
+github_username: hrid0yyy
+linkedin_username: smmua

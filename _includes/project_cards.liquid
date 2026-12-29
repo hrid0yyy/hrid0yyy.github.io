@@ -1,0 +1,11 @@
+<div class="project-repo-grid">
+  {% assign sorted_projects = site.projects | sort: 'importance' %}
+  {% for project in sorted_projects %}
+    <section class="project-repo-card">
+      <span class="project-area">{{ project.area }}</span>
+      <h2>{{ project.title }}</h2>
+      {{ project.content }}
+      <a href="{{ project.link }}">{{ project.link_text }} &rarr;</a>
+    </section>
+  {% endfor %}
+</div>

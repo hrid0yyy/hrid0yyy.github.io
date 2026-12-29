@@ -1,0 +1,10 @@
+<form class="contact-form" method="POST" action="{{ include.action }}" data-email="{{ site.data.socials.email }}" novalidate>
+  <label for="name">Your name</label>
+  <input class="form-control" type="text" name="name" id="name" autocomplete="name" required>
+  <label for="email">Your email</label>
+  <input class="form-control" type="email" name="email" id="email" autocomplete="email" required>
+  <label for="message">Message</label>
+  <textarea class="form-control" name="message" id="message" rows="4" required></textarea>
+  <button type="submit">Send message</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

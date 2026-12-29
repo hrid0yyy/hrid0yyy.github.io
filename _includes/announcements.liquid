@@ -1,0 +1,27 @@
+<header class="announcement-intro">
+  <p class="announcement-eyebrow">Research &amp; engineering</p>
+  <h1>{{ page.title }}</h1>
+  <p class="announcement-subtitle">Papers, awards and new roles, newest first.</p>
+</header>
+<article class="announcements">
+  {% assign news = site.news | sort: 'date' | reverse %}
+  {% assign years = news | group_by_exp: 'item', "item.date | date: '%Y'" %}
+  {% for year in years %}
+    <h2 class="entry-year">{{ year.name }}</h2>
+    <ul class="entry-list">
+      {% for item in year.items %}
+        <li class="entry{% if item.image %} has-image{% endif %}">
+          <div class="entry-date">{% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: '%b %d, %Y' }}{% endif %}</div>
+          <div>
+            <h3>{{ item.title | escape }}</h3>
+            {{ item.content }}
+            {% include entry_links.liquid links=item.links %}
+          </div>
+          {% if item.image %}
+            <img src="{{ item.image | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="">
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</article>

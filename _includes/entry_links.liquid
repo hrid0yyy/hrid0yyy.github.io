@@ -1,0 +1,7 @@
+{% if include.links %}
+  <div class="entry-links">
+    {% for link in include.links %}
+      <a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.name }}</a>
+    {% endfor %}
+  </div>
+{% endif %}

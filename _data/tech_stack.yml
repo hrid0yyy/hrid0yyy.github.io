@@ -1,0 +1,10 @@
+- area: Languages
+  items: C, C++, C#, Python, Java, TypeScript, JavaScript, SQL
+- area: Backend
+  items: ASP.NET Core, Entity Framework Core, Node.js, FastAPI, RabbitMQ
+- area: Data
+  items: PostgreSQL, MySQL, MongoDB, Redis, vector databases
+- area: Cloud
+  items: AWS, Docker, Kubernetes, Git, GitHub Actions
+- area: AI and research
+  items: PyTorch, TensorFlow, pandas, metric learning, RAG
