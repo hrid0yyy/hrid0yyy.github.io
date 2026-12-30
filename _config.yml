@@ -9,11 +9,11 @@ last_name: Ahmed
 contact_note: >
   To contact me, please email <a href="mailto:sm.mahbub068@gmail.com">sm.mahbub068@gmail.com</a>
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Software engineer and researcher in Dhaka. Backend and cloud systems, NLP, computer vision and agentic systems.
+  Software engineer and researcher in Dhaka. Backend and cloud systems, NLP, information retrieval and efficient AI.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: software engineer, backend, NLP, computer vision, agentic systems, information retrieval
+keywords: software engineer, backend, NLP, information retrieval, efficient AI, AI agents, computer vision, speech processing
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.svg # an image in /assets/img/, or an emoji
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.

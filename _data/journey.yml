@@ -1,7 +1,7 @@
 # The Journey page. Entries with `front_page: true` are also listed on the front page.
 - section: Work
   entries:
-    - date: Mar 2026 – now
+    - date: Mar 2026 – Dec 2026
       role: Software Engineer Intern
       place: Samsung R&D Institute Bangladesh
       front_page: true
