@@ -1,6 +1,6 @@
 ---
-date: 2026-02-01
-date_label: Feb 2026
+date: 2026-03-01
+date_label: Mar 2026
 title: Completed my BSc in Computer Science and Engineering
 ---
 
