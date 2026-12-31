@@ -3,6 +3,24 @@
 
 % One entry per paper. selected={true} also puts it on the front page.
 
+@misc{ahmed2026inplace,
+  title         = {In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase Operations},
+  author        = {Ahmed, S. M. Mahbub Uddin},
+  year          = {2026},
+  eprint        = {2612.48998},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.48998},
+  arxiv           = {2612.48998},
+  pdf             = {https://arxiv.org/pdf/2612.48998},
+  month           = {dec},
+  additional_info = {*arXiv preprint arXiv:2612.48998*},
+  preview         = {inplace.png},
+  preview_alt     = {Overview of InPlace: a full update erases almost every flash block, while InPlace only clears bits in at most 10% of the weights},
+  bibtex_show     = {true},
+  selected        = {true},
+  abstract        = {Installing a retrained neural network on a microcontroller usually means erasing almost every block of its NOR flash, because writing can only clear bits. InPlace is a training method that restricts weights to values reachable by clearing bits, changing at most 10\% of them per update, and retrains a small set of auxiliary parameters written to blank flash. No weight block has to be erased, although the auxiliary area still needs an occasional erase. With replay of earlier data, accuracy on the largest network differs from an unconstrained full update by -0.07 percentage points; on the smaller networks it is 0.8 to 1.1 points lower. On an ESP32, the installer recovered from 889 incomplete writes, 244 incomplete erases and repeated power loss without an incorrect model.}
+}
+
 @misc{ahmed2026clause,
   title         = {Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions},
   author        = {Ahmed, S. M. Mahbub Uddin and Musaddiq, Abdullah Al},

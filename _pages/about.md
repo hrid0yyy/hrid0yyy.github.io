@@ -38,5 +38,6 @@ You can [view my full CV (PDF)](/S-M-Mahbub-Uddin-Ahmed-CV.pdf).
 
 ## Recent publications
 
+- **December 30, 2026:** My paper, [In-place updating of neural network weights in NOR flash memory without erase operations](https://arxiv.org/abs/2612.48998), is on _arXiv_.
 - **November 2, 2026:** Our paper, [Every clause counts](https://arxiv.org/abs/2611.03179), on search that follows instructions, is on _arXiv_.
 - **October 10, 2026:** My paper, [Is a 9B decision foundation model needed for symptom-to-disease classification?](https://arxiv.org/abs/2610.15029), is on _arXiv_. [Code and results](https://github.com/hrid0yyy/clef-clinical-triage).
