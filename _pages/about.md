@@ -17,13 +17,18 @@ announcements:
   scrollable: false
   limit: 5
 selected_papers: true # papers marked selected={true} in _bibliography/papers.bib
+selected_projects: true # projects marked `selected: true` in _projects
 contact_form: https://formspree.io/f/mqabpdla
 social: true
 ---
 
-**Software Engineer \| Researcher in NLP, information retrieval and efficient AI**
+**Interested in NLP, Information Retrieval & Efficient AI \| Software Engineer**
 
-I was a software engineer intern at Samsung R&D Institute Bangladesh, and I hold a BSc in Computer Science and Engineering from [United International University](https://www.uiu.ac.bd/).
+I am a software engineer and independent researcher, working on search that follows instructions and on neural networks for small devices.
+
+Previously, I worked as a Software Engineer Intern at Samsung R&D Institute Bangladesh.
+
+I earned my BSc in CSE from [United International University (UIU)](https://www.uiu.ac.bd/) in 2026.
 
 You can [view my full CV (PDF)](/S-M-Mahbub-Uddin-Ahmed-CV.pdf).
 

@@ -82,3 +82,8 @@ html[data-theme="dark"] #bibsearch, html[data-theme="dark"] .publication-year-fi
 /* OpenReview has no icon in the icon fonts, so its initials stand in */
 .or-icon::before { content: "OR"; display: inline-block; font: 700 .62em/1.35 Roboto, sans-serif; padding: 0 .22em; border: .12em solid; border-radius: .2em; vertical-align: .3em; }
 
+
+// Front page: selected projects sit as tightly as the selected publications.
+.selected-project > p {
+  margin-bottom: 0;
+}

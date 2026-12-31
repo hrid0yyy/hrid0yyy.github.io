@@ -1,0 +1,22 @@
+{% comment %} Projects marked `selected: true` in _projects, laid out like the selected publications. {% endcomment %}
+{% assign selected_projects = site.projects | where: 'selected', true | sort: 'importance' %}
+<div class="publications">
+  <ol class="bibliography">
+    {% for project in selected_projects %}
+      <li>
+        <div class="row">
+          <div class="col-sm-2 abbr">{{ project.area }}</div>
+          <div class="col-sm-8 selected-project">
+            <div class="title">{{ project.title }}</div>
+            {{ project.content }}
+            <div class="links">
+              <a href="{{ project.link }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ project.link_text }}">
+                {%- if project.link contains 'github.com' %}Code{% else %}Website{% endif -%}
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>
