@@ -21,6 +21,25 @@
   abstract        = {Installing a retrained neural network on a microcontroller usually means erasing almost every block of its NOR flash, because writing can only clear bits. InPlace is a training method that restricts weights to values reachable by clearing bits, changing at most 10\% of them per update, and retrains a small set of auxiliary parameters written to blank flash. No weight block has to be erased, although the auxiliary area still needs an occasional erase. With replay of earlier data, accuracy on the largest network differs from an unconstrained full update by -0.07 percentage points; on the smaller networks it is 0.8 to 1.1 points lower. On an ESP32, the installer recovered from 889 incomplete writes, 244 incomplete erases and repeated power loss without an incorrect model.}
 }
 
+@misc{musaddiq2026transferless,
+  title         = {Transferless Transfer Learning: Zero-Gradient Cross-Architecture Skill Compilation in Weight Space},
+  author        = {Musaddiq, Abdullah Al and Ahmed, S. M. Mahbub Uddin},
+  year          = {2026},
+  eprint        = {2612.47920},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.47920},
+  arxiv           = {2612.47920},
+  pdf             = {https://arxiv.org/pdf/2612.47920},
+  code            = {https://github.com/musaddiq-rafi/transferless-transfer-learning},
+  month           = {dec},
+  additional_info = {*arXiv preprint arXiv:2612.47920*},
+  preview         = {ttl.png},
+  preview_alt     = {Overview of Transferless Transfer Learning in four steps: align two models, translate the classifier, select quiet units and write the weights},
+  bibtex_show     = {true},
+  selected        = {true},
+  abstract        = {Can a classification skill be written directly into the weights of a model with a different architecture, without gradients or task labels for that model? Transferless Transfer Learning (TTL) fits a linear map between two models on unlabeled text, translates a classifier fitted on the donor, and writes it into last-layer units that are nearly silent on ordinary prose. Across four model families and five benchmarks it edits 0.0015\% to 0.036\% of the weights. Topic classification transfers well, with 85.5\% on AG-News in GPT-2, matching a tuned LoRA baseline. Sentiment and emotion gains are largely explained by removing label bias, the gate is sensitive to prompt rewording, and the edits do not repair free-form generation.}
+}
+
 @misc{ahmed2026clause,
   title         = {Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions},
   author        = {Ahmed, S. M. Mahbub Uddin and Musaddiq, Abdullah Al},
