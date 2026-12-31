@@ -23,7 +23,7 @@ social: true
 
 **Software Engineer \| Researcher in NLP, information retrieval and efficient AI**
 
-I am a Senior Backend Engineer at [Fazesoft](https://www.linkedin.com/company/fazesoft/posts/), where I lead the backend of [HomeNet](https://www.homenetbd.com/). Previously, I was a software engineer intern at Samsung R&D Institute Bangladesh. I hold a BSc in Computer Science and Engineering from [United International University](https://www.uiu.ac.bd/).
+I was a software engineer intern at Samsung R&D Institute Bangladesh, and I hold a BSc in Computer Science and Engineering from [United International University](https://www.uiu.ac.bd/).
 
 You can [view my full CV (PDF)](/S-M-Mahbub-Uddin-Ahmed-CV.pdf).
 

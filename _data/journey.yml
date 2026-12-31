@@ -11,13 +11,6 @@
         - Internal agentic tools and coding agents used across the engineering group.
         - Windows applications built in the .NET Framework.
         - A test suite that runs across an entire device network, driving wireless and USB-connected devices.
-    - date: Jan 2025 – now
-      role: Senior Backend Engineer
-      place: Fazesoft
-      front_page: true
-      summary: Remote. Backend engineering on production systems, including HomeNet, where I am system architect and lead backend engineer, BaazarLTD, Passtid and other client platforms.
-      links:
-        - { name: HomeNet, url: "https://www.homenetbd.com/" }
 - section: Teaching
   entries:
     - date: Sep 2024 – Jan 2026
