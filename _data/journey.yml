@@ -27,6 +27,12 @@
       summary: GPA 3.92 out of 4.00.
 - section: Awards and practice
   entries:
+    - date: Dec 2026
+      role: Best Presenter
+      place: MLNLP 2026
+      summary: Oral presentation in Session 3, Text Mining and Corpus, at the 9th International Conference on Machine Learning and Natural Language Processing, Xiamen, China.
+      links:
+        - { name: Certificate, url: /assets/img/publication_preview/mlnlp-2026-best-presenter.jpg }
     - date: "2026"
       role: Best Code Quality Award
       place: UIU HackDay 2026
