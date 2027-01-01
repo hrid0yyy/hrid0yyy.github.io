@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Project Repositories
+description: Software and machine learning projects by S. M. Mahbub Uddin Ahmed.
 permalink: /repositories/
 nav: true
 nav_order: 3

@@ -1,6 +1,7 @@
 ---
 layout: about
 title: About
+tagline: "Computer Science | Engineer | Researcher"
 permalink: /
 
 profile:

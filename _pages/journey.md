@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Journey
+description: Work experience, teaching and education of S. M. Mahbub Uddin Ahmed.
 permalink: /journey/
 nav: true
 nav_order: 4

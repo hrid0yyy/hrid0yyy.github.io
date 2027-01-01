@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Publications
+description: Research papers by S. M. Mahbub Uddin Ahmed on NLP, information retrieval and efficient AI.
 permalink: /publications/
 nav: true
 nav_order: 2
