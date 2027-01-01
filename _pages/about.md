@@ -9,7 +9,7 @@ profile:
   image: prof_pic.jpg
   image_circular: false
   image_alt: Portrait of S. M. Mahbub Uddin Ahmed
-  more_info: <p>Dhaka, Bangladesh</p>
+  more_info: <p>Software Engineer &amp; Researcher</p>
 
 journey: true # table of the front_page entries in _data/journey.yml
 tech_stack: true # table from _data/tech_stack.yml
@@ -23,7 +23,7 @@ contact_form: https://formspree.io/f/mqabpdla
 social: true
 ---
 
-**Interested in NLP, Information Retrieval & Efficient AI \| Software Engineer**
+**Interested in NLP, Information Retrieval & Efficient AI**
 
 I am a software engineer and independent researcher, working on search that follows instructions and on neural networks for small devices.
 

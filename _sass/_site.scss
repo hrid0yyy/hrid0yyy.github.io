@@ -87,3 +87,9 @@ html[data-theme="dark"] #bibsearch, html[data-theme="dark"] .publication-year-fi
 .selected-project > p {
   margin-bottom: 0;
 }
+
+/* Front page photo: level with the name, cropped square around the face */
+.profile img { aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; }
+.profile .more-info { margin-top: .6rem; font-family: inherit; font-weight: 500; text-align: center; }
+@media (min-width: 576px) { .profile.float-right { width: 35%; margin: .5rem 0 1rem 2rem; } }
+@media (max-width: 575.98px) { .profile.float-right { float: none !important; width: 70%; margin: 0 auto 1.5rem; } }
