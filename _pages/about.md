@@ -46,5 +46,5 @@ You can [view my full CV (PDF)](/S-M-Mahbub-Uddin-Ahmed-CV.pdf).
 
 - **December 30, 2026:** My paper, [In-place updating of neural network weights in NOR flash memory without erase operations](https://arxiv.org/abs/2612.48998), is on _arXiv_.
 - **December 30, 2026:** Our paper, [Transferless transfer learning](https://arxiv.org/abs/2612.47920), on moving a skill between language models without training, is on _arXiv_. [Code and results](https://github.com/musaddiq-rafi/transferless-transfer-learning).
-- **November 2, 2026:** Our paper, [Every clause counts](https://arxiv.org/abs/2611.03179), on search that follows instructions, is on _arXiv_.
+- **November 2, 2026:** Our paper, [Every clause counts](https://arxiv.org/abs/2611.03179), on search that follows instructions, is on _arXiv_. It was also accepted at MLNLP 2026, but is not published in the proceedings.
 - **October 10, 2026:** My paper, [Is a 9B decision foundation model needed for symptom-to-disease classification?](https://arxiv.org/abs/2610.15029), is on _arXiv_. [Code and results](https://github.com/hrid0yyy/clef-clinical-triage).
