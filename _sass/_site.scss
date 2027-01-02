@@ -94,3 +94,17 @@ html[data-theme="dark"] #bibsearch, html[data-theme="dark"] .publication-year-fi
 .profile .more-info { margin-top: .6rem; font-family: inherit; font-weight: 500; text-align: center; }
 @media (min-width: 576px) { .profile.float-right { width: 35%; margin: .5rem 0 1rem 2rem; } }
 @media (max-width: 575.98px) { .profile.float-right { float: none !important; width: 70%; margin: 0 auto 1.5rem; } }
+
+/* Open source contributions search, sort and pagination (matching Publications) */
+.contributions-controls { margin: 1rem 0 1.5rem; }
+#contributions-search { width: 350px; max-width: 100%; }
+.contributions-filters { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .75rem 0 .5rem; }
+.contributions-filter label { display: block; margin-bottom: .5rem; }
+.contributions-filter select { display: block; width: 100%; max-width: 14rem; height: calc(1.5em + .75rem + 2px); padding: .375rem .75rem; font: inherit; color: #495057; background: #fff; border: 1px solid #ced4da; border-radius: .25rem; }
+#contributions-status { margin: .5rem 0 0; }
+.contributions-pagination { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: 1.5rem; }
+.contributions-page-btn { padding: .25rem .65rem; font-size: .85rem; font-family: inherit; background: transparent; color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 5px; cursor: pointer; }
+.contributions-page-btn:hover:not(:disabled) { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+.contributions-page-btn.is-active { background: var(--global-theme-color); color: #fff; border-color: var(--global-theme-color); }
+.contributions-page-btn:disabled { opacity: .45; cursor: not-allowed; }
+html[data-theme="dark"] #contributions-search, html[data-theme="dark"] .contributions-filter select { background-color: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--global-text-color-light); }

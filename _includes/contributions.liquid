@@ -1,22 +1,58 @@
 {% assign contributions = site.data.contributions | sort: 'merged' | reverse %}
-{% assign years = contributions | group_by_exp: 'item', "item.merged | date: '%Y'" %}
-{% for year in years %}
-  <h2 class="entry-year">{{ year.name }}</h2>
-  <ul class="entry-list">
-    {% for item in year.items %}
-      {% capture repo_url %}https://github.com/{{ item.repo }}{% endcapture %}
-      <li class="entry">
-        <div class="entry-date">{{ item.merged | date: '%b %d, %Y' }}</div>
-        <div>
-          <h3>{{ item.project }}: {{ item.title | escape }}</h3>
-          <p class="contribution-about">{{ item.about | escape }} &middot; {% include star_count.liquid stars=item.stars %} stars</p>
-          {{ item.summary | markdownify }}
-          <div class="entry-links">
-            <a href="{{ repo_url }}/pull/{{ item.pull }}">Pull request #{{ item.pull }}</a>
-            <a href="{{ repo_url }}">Repository</a>
-          </div>
+<div id="contributions-controls" class="contributions-controls" hidden>
+  <input
+    type="text"
+    id="contributions-search"
+    spellcheck="false"
+    autocomplete="off"
+    class="search bibsearch-form-input"
+    placeholder="Type to filter"
+    aria-label="Filter contributions">
+
+  <div class="contributions-filters">
+    <div class="contributions-filter">
+      <label for="contributions-sort">Sort by</label>
+      <select id="contributions-sort" class="form-control">
+        <option value="newest">Newest first</option>
+        <option value="stars">Most stars</option>
+        <option value="oldest">Oldest first</option>
+        <option value="project">Project (A-Z)</option>
+      </select>
+    </div>
+    <div class="contributions-filter">
+      <label for="contributions-per-page">Per page</label>
+      <select id="contributions-per-page" class="form-control">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="all">All</option>
+      </select>
+    </div>
+  </div>
+  <p id="contributions-status" role="status" aria-live="polite" hidden></p>
+</div>
+
+<ul id="contributions-list" class="entry-list">
+  {% for item in contributions %}
+    {% capture repo_url %}https://github.com/{{ item.repo }}{% endcapture %}
+    {% capture search_blob %}{{ item.project }} {{ item.repo }} {{ item.about }} {{ item.title }} {{ item.summary }} #{{ item.pull }} {{ item.merged | date: '%Y-%m-%d' }} {{ item.merged | date: '%b %Y' }}{% endcapture %}
+    <li class="entry"
+        data-merged="{{ item.merged | date: '%Y-%m-%d' }}"
+        data-stars="{{ item.stars }}"
+        data-project="{{ item.project | downcase | escape }}"
+        data-search="{{ search_blob | downcase | strip_newlines | escape }}">
+      <div class="entry-date">{{ item.merged | date: '%b %d, %Y' }}</div>
+      <div>
+        <h3>{{ item.project }}: {{ item.title | escape }}</h3>
+        <p class="contribution-about">{{ item.about | escape }} &middot; {% include star_count.liquid stars=item.stars %} stars</p>
+        {{ item.summary | markdownify }}
+        <div class="entry-links">
+          <a href="{{ repo_url }}/pull/{{ item.pull }}">Pull request #{{ item.pull }}</a>
+          <a href="{{ repo_url }}">Repository</a>
         </div>
-      </li>
-    {% endfor %}
-  </ul>
-{% endfor %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+
+<nav id="contributions-pagination" class="contributions-pagination" aria-label="Contributions pagination" hidden></nav>

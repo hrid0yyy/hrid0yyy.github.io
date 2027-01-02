@@ -1,5 +1,6 @@
 // This site's own additions to al-folio: keyboard access to the Abs and Bib
-// buttons, the year filter on the publications page, and the contact form.
+// buttons, the year filter on the publications page, search/sort/pagination on
+// the open source page, and the contact form.
 (function () {
   'use strict';
 
@@ -45,6 +46,125 @@
     window.addEventListener('hashchange', later);
     window.addEventListener('load', later);
     update();
+  }
+
+  /* ---------- Contributions search, sort and pagination ---------- */
+  const contribList = document.getElementById('contributions-list');
+  const contribControls = document.getElementById('contributions-controls');
+  if (contribList && contribControls) {
+    const contribSearch = document.getElementById('contributions-search');
+    const contribSort = document.getElementById('contributions-sort');
+    const contribPerPage = document.getElementById('contributions-per-page');
+    const contribStatus = document.getElementById('contributions-status');
+    const contribPagination = document.getElementById('contributions-pagination');
+    const allItems = Array.from(contribList.children);
+    let currentPage = 1;
+
+    contribControls.hidden = false;
+    contribStatus.hidden = false;
+
+    const compareItems = function (a, b, mode) {
+      const dateA = a.dataset.merged || '';
+      const dateB = b.dataset.merged || '';
+      const starsA = parseInt(a.dataset.stars || '0', 10);
+      const starsB = parseInt(b.dataset.stars || '0', 10);
+      const projA = a.dataset.project || '';
+      const projB = b.dataset.project || '';
+
+      if (mode === 'stars') {
+        return (starsB - starsA) || dateB.localeCompare(dateA) || projA.localeCompare(projB);
+      }
+      if (mode === 'oldest') {
+        return dateA.localeCompare(dateB) || (starsB - starsA) || projA.localeCompare(projB);
+      }
+      if (mode === 'project') {
+        return projA.localeCompare(projB) || dateB.localeCompare(dateA);
+      }
+      return dateB.localeCompare(dateA) || (starsB - starsA) || projA.localeCompare(projB);
+    };
+
+    const makePageButton = function (label, page, disabled, isCurrent, ariaLabel) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'contributions-page-btn' + (isCurrent ? ' is-active' : '');
+      btn.textContent = label;
+      btn.disabled = disabled;
+      if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+      if (isCurrent) btn.setAttribute('aria-current', 'page');
+      if (!disabled && !isCurrent) {
+        btn.addEventListener('click', function () {
+          currentPage = page;
+          render();
+          const rect = contribControls.getBoundingClientRect();
+          if (rect.top < 0) {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            contribControls.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      }
+      return btn;
+    };
+
+    const render = function () {
+      const query = (contribSearch.value || '').trim().toLowerCase();
+      const terms = query ? query.split(/\s+/) : [];
+      const mode = contribSort.value || 'newest';
+
+      const sorted = allItems.slice().sort((a, b) => compareItems(a, b, mode));
+      sorted.forEach(item => contribList.appendChild(item));
+
+      const matched = sorted.filter(item => {
+        if (!terms.length) return true;
+        const haystack = item.dataset.search || '';
+        return terms.every(term => haystack.includes(term));
+      });
+
+      const perPageVal = contribPerPage.value;
+      const pageSize = perPageVal === 'all' ? Math.max(matched.length, 1) : parseInt(perPageVal, 10);
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = Math.min(startIdx + pageSize, matched.length);
+      const visibleSet = new Set(matched.slice(startIdx, endIdx));
+
+      sorted.forEach(item => {
+        item.hidden = !visibleSet.has(item);
+      });
+
+      if (matched.length === 0) {
+        contribStatus.textContent = 'No contributions match your search.';
+      } else if (terms.length > 0) {
+        contribStatus.textContent =
+          'Showing ' + (startIdx + 1) + '-' + endIdx + ' of ' + matched.length +
+          ' matching contributions (' + allItems.length + ' total).';
+      } else {
+        contribStatus.textContent =
+          'Showing ' + (startIdx + 1) + '-' + endIdx + ' of ' + allItems.length + ' contributions.';
+      }
+
+      contribPagination.textContent = '';
+      if (totalPages > 1) {
+        contribPagination.hidden = false;
+        contribPagination.appendChild(makePageButton('Previous', currentPage - 1, currentPage === 1, false, 'Previous page'));
+        for (let p = 1; p <= totalPages; p++) {
+          contribPagination.appendChild(makePageButton(String(p), p, false, p === currentPage, 'Page ' + p));
+        }
+        contribPagination.appendChild(makePageButton('Next', currentPage + 1, currentPage === totalPages, false, 'Next page'));
+      } else {
+        contribPagination.hidden = true;
+      }
+    };
+
+    const resetAndRender = function () {
+      currentPage = 1;
+      render();
+    };
+
+    contribSearch.addEventListener('input', resetAndRender);
+    contribSort.addEventListener('change', resetAndRender);
+    contribPerPage.addEventListener('change', resetAndRender);
+    render();
   }
 
   /* ---------- Contact form ---------- */
