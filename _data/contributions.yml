@@ -72,3 +72,21 @@
   pull: 560
   title: Keep Received headers separate
   summary: All `Received` headers of an email were joined into one, which could give the wrong received date. Each server's header is now its own entry.
+
+- project: Markdig
+  repo: xoofx/markdig
+  about: CommonMark-compliant Markdown processor for .NET
+  stars: 5376
+  merged: 2027-01-02
+  pull: 1043
+  title: Fix positions of grid table cells on short lines
+  summary: Grid table cell spans extended past the end of short lines, crossing into the next line or past the end of the source text. Cell, row and table spans now stop at the end of the line.
+
+- project: Scriban
+  repo: scriban/scriban
+  about: Scripting language and template engine for .NET
+  stars: 4009
+  merged: 2027-01-02
+  pull: 720
+  title: Match numbers of different types in array.contains
+  summary: Calling `array.contains` with an `int` on a list of `long`, `short`, `decimal` or `double` values always returned false. Numeric types are now compared by value without coercing strings or booleans.
