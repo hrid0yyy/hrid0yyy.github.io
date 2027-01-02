@@ -4,7 +4,7 @@
 - project: v2rayN
   repo: 2dust/v2rayN
   about: GUI client for Xray and sing-box on Windows, Linux and macOS
-  stars: 124347
+  stars: 124376
   merged: 2027-01-02
   pull: 11045
   title: Use every IP of a DNS host entry
@@ -13,7 +13,7 @@
 - project: LLamaSharp
   repo: SciSharp/LLamaSharp
   about: C#/.NET library for running language models locally
-  stars: 3844
+  stars: 3845
   merged: 2027-01-01
   pull: 1537
   title: Fix JSON serialization of string metadata overrides
@@ -45,3 +45,30 @@
   pull: 14
   title: Save the code page with the other settings
   summary: The console code page had to be passed on every run, because `-save-settings` left it out. It is now saved and applied the next time.
+
+- project: Xinference
+  repo: xorbitsai/inference
+  about: Server for running language, speech and multimodal models
+  stars: 9767
+  merged: 2027-01-02
+  pull: 7099
+  title: Keep the system prompt in GLM-4 chats
+  summary: The system message was dropped when tools were used and added twice without them, and replies with several lines were split up. The prompt now has each message once and whole.
+
+- project: Testcontainers for .NET
+  repo: testcontainers/testcontainers-dotnet
+  about: .NET library for running tests against Docker containers
+  stars: 4389
+  merged: 2027-01-02
+  pull: 1870
+  title: Match ignore patterns the way Docker does
+  summary: Patterns such as `./bin` in a `.dockerignore` file never matched, so unwanted files were sent to the image build. They now match, and the `?` wildcard follows Docker's rules.
+
+- project: MSGReader
+  repo: Sicos1977/MSGReader
+  about: .NET library for reading Outlook MSG and EML files
+  stars: 561
+  merged: 2027-01-02
+  pull: 560
+  title: Keep Received headers separate
+  summary: All `Received` headers of an email were joined into one, which could give the wrong received date. Each server's header is now its own entry.
