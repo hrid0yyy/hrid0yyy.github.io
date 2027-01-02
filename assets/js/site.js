@@ -52,16 +52,18 @@
   const contribList = document.getElementById('contributions-list');
   const contribControls = document.getElementById('contributions-controls');
   if (contribList && contribControls) {
+    const contribSearchWrap = document.getElementById('contributions-search-wrap');
     const contribSearch = document.getElementById('contributions-search');
     const contribSort = document.getElementById('contributions-sort');
-    const contribPerPage = document.getElementById('contributions-per-page');
     const contribStatus = document.getElementById('contributions-status');
     const contribPagination = document.getElementById('contributions-pagination');
+    const contribPaginationList = contribPagination.querySelector('.pagination');
     const allItems = Array.from(contribList.children);
+    const pageSize = 5;
     let currentPage = 1;
 
+    if (contribSearchWrap) contribSearchWrap.hidden = false;
     contribControls.hidden = false;
-    contribStatus.hidden = false;
 
     const compareItems = function (a, b, mode) {
       const dateA = a.dataset.merged || '';
@@ -83,10 +85,12 @@
       return dateB.localeCompare(dateA) || (starsB - starsA) || projA.localeCompare(projB);
     };
 
-    const makePageButton = function (label, page, disabled, isCurrent, ariaLabel) {
+    const makePageItem = function (label, page, disabled, isCurrent, ariaLabel) {
+      const li = document.createElement('li');
+      li.className = 'page-item' + (isCurrent ? ' active' : '') + (disabled ? ' disabled' : '');
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'contributions-page-btn' + (isCurrent ? ' is-active' : '');
+      btn.className = 'page-link';
       btn.textContent = label;
       btn.disabled = disabled;
       if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
@@ -95,14 +99,16 @@
         btn.addEventListener('click', function () {
           currentPage = page;
           render();
-          const rect = contribControls.getBoundingClientRect();
+          const anchor = contribSearchWrap || contribControls;
+          const rect = anchor.getBoundingClientRect();
           if (rect.top < 0) {
             const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            contribControls.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            anchor.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
           }
         });
       }
-      return btn;
+      li.appendChild(btn);
+      return li;
     };
 
     const render = function () {
@@ -119,8 +125,6 @@
         return terms.every(term => haystack.includes(term));
       });
 
-      const perPageVal = contribPerPage.value;
-      const pageSize = perPageVal === 'all' ? Math.max(matched.length, 1) : parseInt(perPageVal, 10);
       const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
       if (currentPage > totalPages) currentPage = totalPages;
 
@@ -133,7 +137,7 @@
       });
 
       if (matched.length === 0) {
-        contribStatus.textContent = 'No contributions match your search.';
+        contribStatus.textContent = 'No contributions match these filters.';
       } else if (terms.length > 0) {
         contribStatus.textContent =
           'Showing ' + (startIdx + 1) + '-' + endIdx + ' of ' + matched.length +
@@ -143,14 +147,14 @@
           'Showing ' + (startIdx + 1) + '-' + endIdx + ' of ' + allItems.length + ' contributions.';
       }
 
-      contribPagination.textContent = '';
+      contribPaginationList.textContent = '';
       if (totalPages > 1) {
         contribPagination.hidden = false;
-        contribPagination.appendChild(makePageButton('Previous', currentPage - 1, currentPage === 1, false, 'Previous page'));
+        contribPaginationList.appendChild(makePageItem('Previous', currentPage - 1, currentPage === 1, false, 'Previous page'));
         for (let p = 1; p <= totalPages; p++) {
-          contribPagination.appendChild(makePageButton(String(p), p, false, p === currentPage, 'Page ' + p));
+          contribPaginationList.appendChild(makePageItem(String(p), p, false, p === currentPage, 'Page ' + p));
         }
-        contribPagination.appendChild(makePageButton('Next', currentPage + 1, currentPage === totalPages, false, 'Next page'));
+        contribPaginationList.appendChild(makePageItem('Next', currentPage + 1, currentPage === totalPages, false, 'Next page'));
       } else {
         contribPagination.hidden = true;
       }
@@ -163,7 +167,6 @@
 
     contribSearch.addEventListener('input', resetAndRender);
     contribSort.addEventListener('change', resetAndRender);
-    contribPerPage.addEventListener('change', resetAndRender);
     render();
   }
 
