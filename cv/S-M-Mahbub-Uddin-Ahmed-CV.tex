@@ -56,27 +56,31 @@
 \vspace{-8pt}
 
 \section{Summary}
-Independent researcher in NLP, information retrieval and efficient AI, working on search that follows instructions and on neural networks for small devices. Previously a software engineering intern at Samsung R\&D Institute Bangladesh.
+Independent researcher working on safe and efficient LLM agents: limiting what a hijacked agent can do, making language models follow instructions, and running neural networks on small devices. Previously a software engineering intern at Samsung R\&D Institute Bangladesh, building internal coding agents.
 
 \section{Education}
 \job{United International University}{Dhaka, Bangladesh}{B.Sc. in Computer Science and Engineering; \textbf{GPA: 3.92/4.00}}{Jan 2022 – Mar 2026}
 
-\section{Preprints \& Datasets}
+\section{Research}
+\paper{Signed, Shrinking Permissions: Containing Prompt-Injected AI Agents with Post-Quantum Delegation Chains}
+  {Manuscript in preparation}{2026}
+  {A permission layer for MCP, A2A and LangGraph in which each agent can only pass on a narrower grant than it received. With Qwen3-14B on AgentDojo, grants derived from the task cut prompt-injection success from 49.3\% to 2.1\% on the banking suite, and to between 0\% and 19.0\% on the other three. Attacks whose goal lies inside the grant still get through.}
+\gap
 \paper{Every Clause Counts: Instruction-Following Reranking by Multiplying Small, Answerable Questions}
   {\href{https://arxiv.org/abs/2611.03179}{arXiv:2611.03179}, with A. A. Musaddiq | Accepted at MLNLP 2026 under a revised title; not published in proceedings}{2026}
   {DMReranker splits an instructed query into a topic and typed clauses; a small judge model answers one narrow question per clause and the probabilities are multiplied into one score, with no training. Reaches 50.9 macro WISE on InfoSearch against 33.5 for GPT-4o as a list-wise reranker, while keeping 82.9 nDCG@10 on topical relevance.}
 \gap
 \paper{In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase Operations}
   {\href{https://arxiv.org/abs/2612.48998}{arXiv:2612.48998}}{2026}
-  {InPlace updates a model on a microcontroller without erasing any weight block, changing at most 10\% of weights by clearing bits. With replay, accuracy is within 0.07 points of a full update on the largest network and 0.8 to 1.1 points lower on smaller ones. On an ESP32, the installer recovered from repeated power loss without an incorrect model.}
+  {Updates a model on a microcontroller without erasing any weight block, changing at most 10\% of weights. With replay, accuracy is within 0.07 points of a full update on the largest network and 0.8 to 1.1 points lower on smaller ones. Tested on an ESP32.}
 \gap
 \paper{Transferless Transfer Learning: Zero-Gradient Cross-Architecture Skill Compilation in Weight Space}
   {\href{https://arxiv.org/abs/2612.47920}{arXiv:2612.47920}, with A. A. Musaddiq (first author) | \href{https://github.com/musaddiq-rafi/transferless-transfer-learning}{Code}}{2026}
-  {Writes a classifier from one language model into the weights of another with a different architecture, without gradients, editing 0.0015\% to 0.036\% of the weights. Topic classification transfers well (85.5\% on AG-News in GPT-2, matching a tuned LoRA baseline); sentiment and emotion gains are largely explained by removing label bias.}
+  {Writes a classifier from one language model into the weights of another with a different architecture, without gradients, editing 0.0015\% to 0.036\% of the weights. Topic classification transfers well (85.5\% on AG-News in GPT-2, matching a tuned LoRA baseline); sentiment and emotion gains largely come from removing label bias.}
 \gap
 \paper{Is a 9B Decision Foundation Model Needed for Symptom-to-Disease Classification? Fine-Tuning Clef-Flash Against TF-IDF Baselines}
   {\href{https://arxiv.org/abs/2610.15029}{arXiv:2610.15029} | \href{https://github.com/hrid0yyy/clef-clinical-triage}{Code}}{2026}
-  {Fine-tuned a 9B decision foundation model with 4-bit QLoRA (65.0\% to 95.4\%), then showed that TF-IDF linear baselines on the same split reach 98.8\% at 0.7 ms per record on a laptop CPU. Includes a leave-one-symptom-out clause ablation.}
+  {Fine-tuned a 9B model with 4-bit QLoRA (65.0\% to 95.4\%); TF-IDF baselines reach 98.8\% at 0.7 ms per record on a CPU.}
 \gap
 \paper{BD-BANKNOTES: A Multi-Series Annotated Dataset of Bangladeshi Banknotes for Object Detection}
   {Mendeley Data, DOI \href{https://doi.org/10.17632/33vjwcrpjj.1}{10.17632/33vjwcrpjj.1}}{2026}
@@ -85,9 +89,9 @@ Independent researcher in NLP, information retrieval and efficient AI, working o
 \section{Experience}
 \job{Samsung R\&D Institute Bangladesh}{Dhaka, Bangladesh}{Software Engineer Intern, Connectivity Part, MDE Group, IST}{Mar 2026 – Dec 2026}
 \begin{itemize}
-  \item Member of the team behind Windows Quick Share, the Multi Control Framework, Storage Share, Camera Share and Nearby Device.
   \item Built internal agentic tools and coding agents used across the engineering group, and Windows applications in \textbf{.NET}.
-  \item Automated a test suite that runs across an entire device network, driving both wireless and USB-connected devices.
+  \item Member of the team behind Windows Quick Share, the Multi Control Framework, Storage Share, Camera Share and Nearby Device.
+  \item Automated a test suite that runs across a network of wireless and USB-connected devices.
 \end{itemize}
 \gap
 \job{United International University}{Dhaka, Bangladesh}{Undergraduate Teaching Assistant}{Sep 2024 – Jan 2026, Part-Time}
@@ -96,31 +100,16 @@ Independent researcher in NLP, information retrieval and efficient AI, working o
 \end{itemize}
 
 \section{Projects}
-\project{HomeNet}{https://www.homenetbd.com/}{homenetbd.com}
-\begin{itemize}
-  \item Property marketplace for Bangladesh with map search and an AI listing assistant. System architect and lead backend engineer.
-\end{itemize}
-\gap
-\project{LiteAgent}{https://github.com/hrid0yyy/liteagent}{GitHub}
-\begin{itemize}
-  \item A coding agent for small local LLMs, with a deliberately small system prompt and tool set.
-\end{itemize}
-\gap
-\project{CodeShare}{https://github.com/hrid0yyy/CodeShare}{GitHub}
-\begin{itemize}
-  \item Peer-to-peer file sharing in \textbf{.NET/C\#}, driven by agents over \textbf{MCP}: the agent finds users on the network and sends files.
-\end{itemize}
-\gap
-\project{RAGQNA}{https://github.com/hrid0yyy/RAGQNA}{GitHub}
-\begin{itemize}
-  \item \textbf{RAG} question answering over private documents with cloud or local LLMs; local models keep sensitive data on-device.
-\end{itemize}
+\textbf{LiteAgent} | \href{https://github.com/hrid0yyy/liteagent}{\textit{GitHub}} – A coding agent for small local LLMs, with a deliberately small system prompt and tool set.\par\vspace{1.5pt}
+\textbf{CodeShare} | \href{https://github.com/hrid0yyy/CodeShare}{\textit{GitHub}} – Peer-to-peer file sharing in .NET, driven by agents over MCP: the agent finds users and sends files.\par\vspace{1.5pt}
+\textbf{RAGQNA} | \href{https://github.com/hrid0yyy/RAGQNA}{\textit{GitHub}} – RAG question answering over private documents; local models keep sensitive data on-device.\par\vspace{1.5pt}
+\textbf{HomeNet} | \href{https://www.homenetbd.com/}{\textit{homenetbd.com}} – Property marketplace with an AI listing assistant. System architect and lead backend engineer.
 
 \section{Skills}
-\textbf{AI \& Research:} PyTorch, TensorFlow, pandas, NLP, computer vision, metric learning, RAG, agentic systems.\par\vspace{1.5pt}
+\textbf{AI \& Research:} LLM agents, MCP, A2A, LangGraph, RAG, NLP, computer vision, PyTorch, TensorFlow, QLoRA.\par\vspace{1.5pt}
 \textbf{Programming Languages:} C, C++, C\#, Java, Python, TypeScript, JavaScript, SQL.\par\vspace{1.5pt}
-\textbf{Backend \& Data:} ASP.NET Core, EF Core, Node.js, FastAPI, RabbitMQ; PostgreSQL, MySQL, MongoDB, Redis, vector databases.\par\vspace{1.5pt}
-\textbf{Cloud \& DevOps:} AWS, Docker, Kubernetes, Git, GitHub Actions.
+\textbf{Backend \& Cloud:} ASP.NET Core, Node.js, FastAPI, RabbitMQ, PostgreSQL, MongoDB, Redis, AWS, Docker, Kubernetes.
+
 
 \section{Awards \& Achievements}
 \textbf{Best Presenter Award} – 9th International Conference on Machine Learning and NLP (MLNLP 2026), China.\hfill 2026\par\vspace{1.5pt}
