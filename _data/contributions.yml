@@ -90,3 +90,12 @@
   pull: 720
   title: Match numbers of different types in array.contains
   summary: Calling `array.contains` with an `int` on a list of `long`, `short`, `decimal` or `double` values always returned false. Numeric types are now compared by value without coercing strings or booleans.
+
+- project: Whisper.net
+  repo: sandrohanea/whisper.net
+  about: .NET library for speech-to-text using Whisper models
+  stars: 954
+  merged: 2027-01-02
+  pull: 612
+  title: Fix IndexOutOfRangeException when language detection fails
+  summary: Language detection only handled `-1` from native Whisper and indexed into probabilities on other negative error codes, throwing on empty or short audio. All negative error codes now return no language with probability 0.
