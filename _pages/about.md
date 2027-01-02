@@ -19,6 +19,7 @@ announcements:
   limit: 5
 selected_papers: true # papers marked selected={true} in _bibliography/papers.bib
 selected_projects: true # projects marked `selected: true` in _projects
+selected_contributions: true # the five with the most stars in _data/contributions.yml
 contact_form: https://formspree.io/f/mqabpdla
 social: true
 ---

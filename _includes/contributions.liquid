@@ -1,0 +1,22 @@
+{% assign contributions = site.data.contributions | sort: 'merged' | reverse %}
+{% assign years = contributions | group_by_exp: 'item', "item.merged | date: '%Y'" %}
+{% for year in years %}
+  <h2 class="entry-year">{{ year.name }}</h2>
+  <ul class="entry-list">
+    {% for item in year.items %}
+      {% capture repo_url %}https://github.com/{{ item.repo }}{% endcapture %}
+      <li class="entry">
+        <div class="entry-date">{{ item.merged | date: '%b %d, %Y' }}</div>
+        <div>
+          <h3>{{ item.project }}: {{ item.title | escape }}</h3>
+          <p class="contribution-about">{{ item.about | escape }} &middot; {% include star_count.liquid stars=item.stars %} stars</p>
+          {{ item.summary | markdownify }}
+          <div class="entry-links">
+            <a href="{{ repo_url }}/pull/{{ item.pull }}">Pull request #{{ item.pull }}</a>
+            <a href="{{ repo_url }}">Repository</a>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

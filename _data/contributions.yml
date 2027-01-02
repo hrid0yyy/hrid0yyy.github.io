@@ -1,0 +1,38 @@
+# Merged pull requests to other people's projects, one entry each, in any order.
+# /contributions/ lists all of them, newest first. The front page shows the five with the most stars.
+# `stars` is the project's star count when the entry was added or last updated.
+- project: v2rayN
+  repo: 2dust/v2rayN
+  about: GUI client for Xray and sing-box on Windows, Linux and macOS
+  stars: 124347
+  merged: 2027-01-02
+  pull: 11045
+  title: Use every IP of a DNS host entry
+  summary: The sing-box config kept only the first IP of a `domain:` host entry. It now keeps them all, and returns the right addresses for both IPv4 and IPv6 lookups.
+
+- project: LLamaSharp
+  repo: SciSharp/LLamaSharp
+  about: C#/.NET library for running language models locally
+  stars: 3844
+  merged: 2027-01-01
+  pull: 1537
+  title: Fix JSON serialization of string metadata overrides
+  summary: Saving model parameters as JSON failed when a metadata override held a string. String overrides can now be written, read back and compared.
+
+- project: DuckDB.NET
+  repo: Giorgi/DuckDB.NET
+  about: ADO.NET provider for the DuckDB database
+  stars: 743
+  merged: 2027-01-01
+  pull: 428
+  title: Finish the transaction when the connection closes
+  summary: A connection that was closed and opened again still held its old transaction, so a new one could not be started. Closing now ends the transaction.
+
+- project: LLMTornado
+  repo: lofcz/LLMTornado
+  about: .NET library for building AI agents
+  stars: 655
+  merged: 2026-12-31
+  pull: 338
+  title: Return each parent document once in retrieval
+  summary: When several matching chunks came from the same document, the retriever returned that document several times. Each one now appears once, in order of its best match.

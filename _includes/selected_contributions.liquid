@@ -1,0 +1,20 @@
+{% comment %} The five contributions in _data/contributions.yml with the most stars, laid out like the selected projects. {% endcomment %}
+{% assign contributions = site.data.contributions | sort: 'stars' | reverse %}
+<div class="publications">
+  <ol class="bibliography">
+    {% for item in contributions limit: 5 %}
+      <li>
+        <div class="row">
+          <div class="col-sm-2 abbr">{% include star_count.liquid stars=item.stars %} stars</div>
+          <div class="col-sm-8 selected-project">
+            <div class="title">{{ item.project }}</div>
+            {{ item.summary | markdownify }}
+            <div class="links">
+              <a href="https://github.com/{{ item.repo }}/pull/{{ item.pull }}" class="btn btn-sm z-depth-0" role="button" aria-label="{{ item.project }} pull request {{ item.pull }}">Pull request</a>
+            </div>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

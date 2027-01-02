@@ -72,6 +72,14 @@ layout: default
       {% include selected_projects.liquid %}
     {% endif %}
 
+    <!-- Selected contributions -->
+    {% if page.selected_contributions %}
+      <h2 id="open-source">
+        <a href="{{ '/contributions/' | relative_url }}" style="color: inherit">Open source contributions</a>
+      </h2>
+      {% include selected_contributions.liquid %}
+    {% endif %}
+
     <!-- Journey -->
     {% if page.journey %}
       <h2 id="journey">

@@ -1,0 +1,8 @@
+{%- comment %} 655, 3.8k or 124k, from include.stars {% endcomment -%}
+{%- if include.stars >= 100000 -%}
+  {{ include.stars | divided_by: 1000 }}k
+{%- elsif include.stars >= 1000 -%}
+  {{ include.stars | divided_by: 1000.0 | round: 1 | replace: '.0', '' }}k
+{%- else -%}
+  {{ include.stars }}
+{%- endif -%}
