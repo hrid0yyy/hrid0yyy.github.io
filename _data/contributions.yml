@@ -99,3 +99,12 @@
   pull: 612
   title: Fix IndexOutOfRangeException when language detection fails
   summary: Language detection only handled `-1` from native Whisper and indexed into probabilities on other negative error codes, throwing on empty or short audio. All negative error codes now return no language with probability 0.
+
+- project: NLog
+  repo: NLog/NLog
+  about: Flexible and structured logging platform for .NET
+  stars: 6546
+  merged: 2027-01-02
+  pull: 6448
+  title: Escape char values in DefaultJsonSerializer.SerializeObject
+  summary: Serializing `char` values like quotes, backslashes or control characters through `DefaultJsonSerializer.SerializeObject` produced invalid JSON because they were written unescaped. Character and string-convertible values are now properly JSON-escaped.
