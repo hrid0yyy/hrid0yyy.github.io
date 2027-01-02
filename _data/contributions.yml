@@ -36,3 +36,12 @@
   pull: 338
   title: Return each parent document once in retrieval
   summary: When several matching chunks came from the same document, the retriever returned that document several times. Each one now appears once, in order of its best match.
+
+- project: ES
+  repo: voidtools/ES
+  about: Command-line interface for the Everything search app on Windows
+  stars: 352
+  merged: 2026-12-20
+  pull: 14
+  title: Save the code page with the other settings
+  summary: The console code page had to be passed on every run, because `-save-settings` left it out. It is now saved and applied the next time.
